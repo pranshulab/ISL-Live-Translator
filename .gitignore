@@ -1,0 +1,58 @@
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+logs/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Dataset
+dataset/raw/*
+dataset/processed/*
+dataset/custom/*
+
+# Trained models
+trained_models/*
+*.pt
+*.pth
+*.safetensors
+*.onnx
+*.gguf
+
+# Experiment output
+experiments/logs/*
+experiments/results/*
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+*.temp

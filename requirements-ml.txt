@@ -1,0 +1,24 @@
+
+# Deep learning
+torch
+torchvision
+
+# Model development
+transformers
+sentencepiece
+safetensors
+
+# Machine learning
+scikit-learn
+
+# Research visualization
+matplotlib
+seaborn
+tensorboard
+
+# Translation evaluation
+jiwer
+sacrebleu
+
+# Model optimization
+onnxruntime
