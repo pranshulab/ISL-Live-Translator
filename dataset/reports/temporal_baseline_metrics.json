@@ -1,0 +1,14 @@
+{
+    "model": "Temporal Random Forest",
+    "samples": 585,
+    "train_samples": 468,
+    "test_samples": 117,
+    "classes": 28,
+    "features_per_sample": 9000,
+    "segments": 8,
+    "accuracy": 0.5982905982905983,
+    "macro_precision": 0.5442602040816327,
+    "macro_recall": 0.5754676870748299,
+    "macro_f1": 0.5315868655154369,
+    "split": "same stratified sample-level split as Baseline 1"
+}

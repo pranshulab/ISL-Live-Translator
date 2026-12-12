@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b3a45">
+    <title>My Profile | IS-Setu</title>
+    <link rel="stylesheet" href="/css/auth.css">
+</head>
+<body>
+    <main class="auth-wrapper profile-wrapper">
+        <a class="brand" href="/">
+            <span class="brand-mark">IS</span>
+            <span>IS-Setu</span>
+        </a>
+
+        <section class="auth-card profile-card">
+            <div class="auth-heading">
+                <p class="eyebrow">YOUR ACCOUNT</p>
+                <h1>My Profile</h1>
+                <p>Your IS-Setu account information.</p>
+            </div>
+
+            <div id="profileLoading" class="profile-loading">
+                Loading your profile...
+            </div>
+
+            <div id="profileContent" hidden>
+                <div class="profile-avatar" id="profileAvatar">U</div>
+
+                <h2 class="profile-name" id="profileName">User</h2>
+                <p class="profile-email" id="profileEmail"></p>
+
+                <div class="profile-details">
+                    <div class="detail-row">
+                        <span>Full name</span>
+                        <strong id="detailName">—</strong>
+                    </div>
+                    <div class="detail-row">
+                        <span>Email address</span>
+                        <strong id="detailEmail">—</strong>
+                    </div>
+                    <div class="detail-row">
+                        <span>Account status</span>
+                        <strong class="account-status">Authenticated</strong>
+                    </div>
+                </div>
+
+                <button class="primary-button" id="logoutButton" type="button">
+                    Logout
+                </button>
+            </div>
+
+            <div id="profileError" class="auth-message error" role="alert" hidden></div>
+
+            <a class="back-link" href="/">← Back to home</a>
+        </section>
+
+        <p class="auth-footer">Making communication more inclusive.</p>
+    </main>
+
+    <script type="module" src="/js/profile.js"></script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+IS-SETU — PROJECT RUN GUIDE
+===========================
+
+Place this file in the ROOT folder of the project:
+ISL-Live-Translator/
+    RUN_PROJECT.txt
+
+1. WHAT YOU NEED
+----------------
+- Windows 10/11
+- Python 3.11 (recommended; this is the version used during development)
+- Node.js and npm
+- VS Code (recommended)
+- Internet connection for Google OAuth, MediaPipe model loading if applicable,
+  and the MongoDB Atlas database
+- A webcam for live sign recognition
+
+The project currently runs locally:
+- Frontend: http://127.0.0.1:5173
+- Backend API: http://127.0.0.1:8000
+- API documentation: http://127.0.0.1:8000/docs
+- Health check: http://127.0.0.1:8000/health
+
+IMPORTANT:
+Use 127.0.0.1 consistently. Do not mix localhost and 127.0.0.1 when testing
+login sessions, because browser cookies are associated with hostnames.
+
+2. START THE PROJECT — EVERY TIME
+---------------------------------
+
+STEP 1 — Open the project folder in VS Code.
+
+Open a CMD terminal in the project ROOT folder (the folder containing
+backend, frontend, package.json and other project folders).
+
+STEP 2 — Start the BACKEND FIRST.
+
+Open CMD terminal number 1 and run:
+
+    cd /d "C:\CODE_DRIVE\DATA SCIENCE\DATA SCIENCE PROEJCTS\ISL-Live-Translator"
+    backend\.venv\Scripts\activate
+    uvicorn backend.main:app --host 127.0.0.1 --port 8000 --reload
+
+Keep this terminal open. Do not close it while using the application.
+
+Wait until Uvicorn reports that the application has started.
+
+Check the backend in your browser:
+    http://127.0.0.1:8000/
+    http://127.0.0.1:8000/health
+    http://127.0.0.1:8000/docs
+
+STEP 3 — Start the FRONTEND.
+
+Open a SECOND CMD terminal. Keep the first backend terminal running.
+
+Run:
+
+    cd /d "C:\CODE_DRIVE\DATA SCIENCE\DATA SCIENCE PROEJCTS\ISL-Live-Translator"
+    npm run dev
+
+Keep this terminal open too.
+
+Vite should display a local address. Open:
+    http://127.0.0.1:5173
+
+STEP 4 — Sign in.
+
+- Sign in using the email/password account you registered, or
+- Choose Continue with Google to use the configured Google OAuth flow.
+- After successful login, the application should open.
+- Allow camera permission when the browser asks.
+- Open Sign-to-Text and start the camera.
+
+3. FIRST-TIME SETUP (ONLY IF REQUIRED)
+--------------------------------------
+
+Backend environment:
+
+    cd /d "C:\CODE_DRIVE\DATA SCIENCE\DATA SCIENCE PROEJCTS\ISL-Live-Translator"
+    backend\.venv\Scripts\activate
+
+If the virtual environment already exists and dependencies are installed,
+do not recreate it every time.
+
+If a requirements.txt file exists in the project root, install its packages:
+
+    python -m pip install -r requirements.txt
+
+If requirements.txt is located inside backend, use its actual location instead.
+Do not install packages into a different Python environment by mistake.
+
+Frontend dependencies:
+
+    npm install
+
+Run npm install only when setting up the project for the first time, or after
+frontend dependencies have changed.
+
+4. REQUIRED CONFIGURATION
+-------------------------
+
+The project-root .env file must contain the configuration expected by the
+backend. At minimum, the current backend requires:
+
+    SESSION_SECRET=your-long-random-secret
+
+Google OAuth also requires the Google Client ID and Client Secret configured
+using the exact variable names read by backend/auth.py. The redirect URI used
+during local development is:
+
+    http://127.0.0.1:8000/auth/callback
+
+The Google Cloud OAuth client must allow that exact redirect URI.
+
+The MongoDB connection string must be configured using the exact environment
+variable name read by backend/db.py. The database must be reachable and the
+database user must have the correct password and permissions.
+
+SECURITY:
+- Never put real passwords, API keys, MongoDB credentials, Google secrets, or
+  SESSION_SECRET values in this guide, source code, screenshots, or GitHub.
+- Keep .env out of Git. Check .gitignore before pushing.
+- If a secret has ever been exposed publicly, rotate it.
+- The current https_only=False session setting is for local HTTP development.
+  Production deployment must use HTTPS and secure cookie settings.
+- Do not share your .env file.
+
+5. HOW TO STOP THE PROJECT
+--------------------------
+
+In each terminal, press:
+
+    Ctrl + C
+
+Stop the frontend and backend separately.
+
+6. COMMON PROBLEMS
+------------------
+
+A. Frontend says it cannot connect to the API:
+   - Check that the backend terminal is still running.
+   - Open http://127.0.0.1:8000/health.
+   - Check that frontend API URLs use http://127.0.0.1:8000.
+
+B. Login repeatedly redirects to the login page:
+   - Use http://127.0.0.1:5173, not localhost.
+   - Confirm backend is running.
+   - Confirm the browser accepts cookies.
+   - Check the browser Network tab for /api/me.
+   - Confirm SESSION_SECRET and MongoDB configuration are valid.
+
+C. Google sign-in fails:
+   - Check Google Client ID and Client Secret in the local .env.
+   - Check that the authorized redirect URI in Google Cloud is exactly:
+     http://127.0.0.1:8000/auth/callback
+   - Check backend logs for OAuth errors.
+   - Do not share your secrets when asking for help.
+
+D. Camera does not open:
+   - Use 127.0.0.1 or localhost for local development; browsers treat these
+     as secure contexts for camera access.
+   - Allow camera permission in browser settings.
+   - Check that another application is not using the webcam.
+   - Check the browser console for MediaPipe or camera errors.
+
+E. Model files are missing:
+   The backend expects these files under backend/models:
+   - best_attention_gru.pth
+   - preprocessing.npz
+   - class_labels.json
+
+   Do not rename them unless the paths in backend/main.py are updated too.
+
+F. Prediction returns HTTP 401:
+   - Sign in first.
+   - Ensure prediction requests include credentials: "include".
+   - Use the same host consistently (127.0.0.1).
+
+G. Python or npm command is not recognized:
+   - Install Python 3.11 or Node.js.
+   - Reopen CMD after installation.
+   - Verify with: python --version and npm --version.
+
+7. IMPORTANT PROJECT LIMITATION
+--------------------------------
+The current trained model recognizes 28 isolated sign classes. It is not yet a
+continuous sign-language sentence translation system. Predictions can vary
+with camera position, lighting, signing speed, signer differences, and the
+limited training data. Treat outputs as research-project predictions, not as
+a certified translation service.
+
+8. QUICK START CHECKLIST
+------------------------
+
+[ ] MongoDB configuration is available.
+[ ] Project-root .env is present and contains required values.
+[ ] Backend virtual environment is activated.
+[ ] Backend is running at http://127.0.0.1:8000.
+[ ] Frontend is running at http://127.0.0.1:5173.
+[ ] User is signed in.
+[ ] Camera permission is allowed.
+
+START ORDER:
+1. Backend (FastAPI)
+2. Frontend (Vite)
+3. Open browser and sign in
+4. Allow camera and use Sign-to-Text

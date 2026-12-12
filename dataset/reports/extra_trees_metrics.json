@@ -1,0 +1,53 @@
+{
+    "model": "Temporal Extra Trees",
+    "samples": 585,
+    "train_samples": 468,
+    "test_samples": 117,
+    "features": 9000,
+    "segments": 8,
+    "cross_validation": {
+        "accuracy": {
+            "fold_scores": [
+                0.5064102564102564,
+                0.4551282051282051,
+                0.5641025641025641
+            ],
+            "mean": 0.5085470085470085,
+            "std": 0.04451424499145227
+        },
+        "precision_macro": {
+            "fold_scores": [
+                0.4307436611008039,
+                0.4625992063492063,
+                0.5045686456400743
+            ],
+            "mean": 0.4659705043633615,
+            "std": 0.03023305391213468
+        },
+        "recall_macro": {
+            "fold_scores": [
+                0.4629329004329004,
+                0.4196428571428571,
+                0.5353174603174603
+            ],
+            "mean": 0.4726310726310727,
+            "std": 0.047719278863575534
+        },
+        "f1_macro": {
+            "fold_scores": [
+                0.43322243815941297,
+                0.4072141152498295,
+                0.5071261838068561
+            ],
+            "mean": 0.4491875790720328,
+            "std": 0.04232233180489828
+        }
+    },
+    "test_metrics": {
+        "accuracy": 0.5811965811965812,
+        "macro_precision": 0.5422619047619047,
+        "macro_recall": 0.5576105442176871,
+        "macro_f1": 0.5243004019789733
+    },
+    "evaluation": "3-fold stratified CV on training data; final test evaluated separately"
+}

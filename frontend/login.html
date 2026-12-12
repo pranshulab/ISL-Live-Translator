@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b3a45">
+    <title>Login | IS-Setu</title>
+    <link rel="stylesheet" href="/css/auth.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600&display=swap" rel="stylesheet">
+
+
+</head>
+
+<body>
+    <main class="auth-wrapper">
+        <a class="brand" href="/">
+            <span class="brand-mark">IS</span>
+            <span>IS-Setu</span>
+        </a>
+
+        <section class="auth-card">
+            <div class="auth-heading">
+                <p class="eyebrow">WELCOME TO IS-SETU</p>
+                <h1 id="formTitle">Welcome back</h1>
+                <p id="formSubtitle">Login to continue your sign language journey.</p>
+            </div>
+
+            <div class="auth-tabs">
+                <button type="button" class="auth-tab active" id="loginTab">Login</button>
+                <button type="button" class="auth-tab" id="signupTab">Sign Up</button>
+            </div>
+
+            <div id="authMessage" class="auth-message" role="alert" aria-live="polite" hidden></div>
+
+            <form id="authForm">
+                <div class="field" id="nameField" hidden>
+                    <label for="name">Full name</label>
+                    <input id="name" name="name" type="text" placeholder="Enter your name" minlength="2"
+                        autocomplete="name">
+                </div>
+
+                <div class="field">
+                    <label for="email">Email address</label>
+                    <input id="email" name="email" type="email" placeholder="you@example.com" required
+                        autocomplete="email">
+                </div>
+
+                <div class="field">
+                    <label for="password">Password</label>
+                    <input id="password" name="password" type="password" placeholder="At least 8 characters" required
+                        minlength="8" autocomplete="current-password">
+                </div>
+
+                <button class="primary-button" id="submitButton" type="submit">
+                    Login
+                </button>
+            </form>
+
+            <div class="auth-divider"><span>OR</span></div>
+
+            <a class="google-button" href="http://127.0.0.1:8000/auth/login" aria-label="Continue with Google">
+                <svg class="google-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" aria-hidden="true">
+                    <path fill="#4285F4"
+                        d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11c-.5 2.5-1.9 4.6-4 6v5h6.5c3.8-3.5 6.1-8.7 6.1-14.7z" />
+                    <path fill="#34A853"
+                        d="M24 44c5.5 0 10.1-1.8 13.5-4.8l-6.5-5c-1.8 1.2-4.1 2-7 2-5.4 0-10-3.7-11.6-8.6H5.7v5.2C9.1 39.5 16 44 24 44z" />
+                    <path fill="#FBBC05" d="M12.4 27.6a12 12 0 0 1 0-7.2v-5.2H5.7a20 20 0 0 0 0 17.6l6.7-5.2z" />
+                    <path fill="#EA4335"
+                        d="M24 11.8c3 0 5.7 1 7.8 3.1l5.8-5.8C34.1 5.7 29.5 4 24 4 16 4 9.1 8.5 5.7 15.2l6.7 5.2c1.6-4.9 6.2-8.6 11.6-8.6z" />
+                </svg>
+
+                <span>Continue with Google</span>
+            </a>
+
+            <p class="auth-switch" id="switchText">
+                Don't have an account?
+                <button type="button" id="switchButton">Sign up</button>
+            </p>
+
+            <a class="back-link" href="/">← Back to home</a>
+        </section>
+
+        <p class="auth-footer">Making communication more inclusive.</p>
+    </main>
+
+    <script>
+        (() => {
+            const API = "http://127.0.0.1:8000";
+
+            const form = document.getElementById("authForm");
+            const nameField = document.getElementById("nameField");
+            const nameInput = document.getElementById("name");
+            const emailInput = document.getElementById("email");
+            const passwordInput = document.getElementById("password");
+            const message = document.getElementById("authMessage");
+            const submitButton = document.getElementById("submitButton");
+            const loginTab = document.getElementById("loginTab");
+            const signupTab = document.getElementById("signupTab");
+            const formTitle = document.getElementById("formTitle");
+            const formSubtitle = document.getElementById("formSubtitle");
+            const switchText = document.getElementById("switchText");
+            const switchButton = document.getElementById("switchButton");
+
+            let mode = "login";
+
+            function showMessage(text, type = "error") {
+                message.textContent = text;
+                message.className = `auth-message ${type}`;
+                message.hidden = false;
+            }
+
+            function setMode(nextMode) {
+                mode = nextMode;
+                const isSignup = mode === "signup";
+
+                nameField.hidden = !isSignup;
+                nameInput.required = isSignup;
+                nameInput.autocomplete = "name";
+                passwordInput.autocomplete = isSignup
+                    ? "new-password"
+                    : "current-password";
+
+                loginTab.classList.toggle("active", !isSignup);
+                signupTab.classList.toggle("active", isSignup);
+
+                formTitle.textContent = isSignup ? "Create your account" : "Welcome back";
+                formSubtitle.textContent = isSignup
+                    ? "Join IS-Setu and make communication easier."
+                    : "Login to continue your sign language journey.";
+
+                submitButton.textContent = isSignup ? "Create Account" : "Login";
+                switchText.firstChild.textContent = isSignup
+                    ? "Already have an account? "
+                    : "Don't have an account? ";
+                switchButton.textContent = isSignup ? "Login" : "Sign up";
+
+                message.hidden = true;
+            }
+
+            loginTab.addEventListener("click", () => setMode("login"));
+            signupTab.addEventListener("click", () => setMode("signup"));
+            switchButton.addEventListener("click", () => {
+                setMode(mode === "login" ? "signup" : "login");
+            });
+
+            form.addEventListener("submit", async (event) => {
+                event.preventDefault();
+                message.hidden = true;
+
+                const payload = {
+                    email: emailInput.value.trim(),
+                    password: passwordInput.value
+                };
+
+                if (mode === "signup") {
+                    payload.name = nameInput.value.trim();
+                    if (payload.name.length < 2) {
+                        showMessage("Please enter your name (at least 2 characters).");
+                        return;
+                    }
+                    if (payload.password.length < 8) {
+                        showMessage("Password must contain at least 8 characters.");
+                        return;
+                    }
+                }
+
+                submitButton.disabled = true;
+                submitButton.textContent = "Please wait...";
+
+                try {
+                    const endpoint = mode === "signup"
+                        ? `${API}/api/signup`
+                        : `${API}/api/login`;
+
+                    const response = await fetch(endpoint, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        credentials: "include",
+                        body: JSON.stringify(payload)
+                    });
+
+                    const data = await response.json().catch(() => ({}));
+
+                    if (!response.ok || data.success === false) {
+                        let detail = data.detail || data.message || "Authentication failed.";
+                        if (Array.isArray(detail)) {
+                            detail = detail.map(item => item.msg || "Invalid input").join(", ");
+                        }
+                        throw new Error(detail);
+                    }
+
+                    if (data.success !== true) {
+                        throw new Error("The server did not confirm authentication. Check the backend response.");
+                    }
+
+                    window.location.href = "/";
+                } catch (error) {
+                    showMessage(error.message || "Could not connect to the server.");
+                } finally {
+                    submitButton.disabled = false;
+                    submitButton.textContent =
+                        mode === "signup" ? "Create Account" : "Login";
+                }
+            });
+
+            // If a user is already logged in, take them to the home page.
+            fetch(`${API}/api/me`, { credentials: "include" })
+                .then(response => response.ok ? response.json() : null)
+                .then(data => {
+                    if (data?.authenticated) {
+                        window.location.href = "/";
+                    }
+                })
+                .catch(() => { });
+        })();
+    </script>
+</body>
+
+</html>

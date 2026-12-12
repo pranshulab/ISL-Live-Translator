@@ -1,0 +1,429 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0b3a45">
+    <title>IS-Setu | ISL Communication</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<header class="top">
+    <a class="brand" href="#home">ISL Communication</a>
+
+    <nav class="menu">
+        <a href="#home" data-r="home">Home</a>
+        <a href="#about" data-r="about">About</a>
+        <a href="#sign-to-text" data-r="sign-to-text">Sign to Text</a>
+        <a href="#text-to-sign" data-r="text-to-sign">Text to Sign</a>
+        <a href="#contact" data-r="contact">Contact</a>
+    </nav>
+
+    <div class="auth-area">
+        <a class="btn btn-gold btn-sm" id="signinBtn" href="/login.html">Sign in</a>
+        <a class="btn btn-ink btn-sm" id="profileLink" href="/profile.html" hidden>My profile</a>
+        <a class="btn btn-gold btn-sm" id="logoutLink"
+           href="http://127.0.0.1:8000/auth/logout" hidden>Log Out</a>
+    </div>
+</header>
+
+<!-- HOME -->
+<section data-view="home">
+    <div class="band">
+        <div class="band-inner">
+            <div>
+                <p class="eyebrow">INDIAN SIGN LANGUAGE TRANSLATOR</p>
+                <h1>IS-Setu</h1>
+                <p class="lead" style="margin:14px 0 36px">
+                    Signs in. Words out.
+                </p>
+
+                <div class="btn-row">
+                    <a class="btn btn-gold" href="#sign-to-text">Sign to Text</a>
+                    <a class="btn btn-outline" href="#text-to-sign">Text to Sign</a>
+                </div>
+            </div>
+
+            <div class="hero-card">
+                <div class="demo">🙏</div>
+                <div class="arrow">↓</div>
+                <div class="greet">
+                    <h3>Namaste</h3>
+                    <p>नमस्ते</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <div class="feature-cards">
+            <a class="card" href="#sign-to-text">
+                <h3>Sign to Text</h3>
+                <p>Use your webcam to recognize supported Indian Sign Language signs.</p>
+            </a>
+
+            <a class="card" href="#text-to-sign">
+                <h3>Text to Sign</h3>
+                <p>Explore the available sign demonstrations from written text.</p>
+            </a>
+
+            <a class="card" href="#about">
+                <h3>About IS-Setu</h3>
+                <p>Learn about the project, its technology, and its goals.</p>
+            </a>
+        </div>
+    </main>
+</section>
+
+<!-- ABOUT -->
+<section data-view="about" hidden>
+    <div class="band">
+        <div class="band-inner">
+            <h1>About the project</h1>
+            <p class="lead">Why we are building this, and how it works.</p>
+        </div>
+    </div>
+
+    <main>
+        <h2 class="h2">Why this exists</h2>
+        <p class="prose">
+            Many deaf and hard-of-hearing people in India use Indian Sign Language,
+            but most people around them do not know it. IS-Setu aims to make
+            communication easier through sign recognition and text-based output.
+        </p>
+
+        <h2 class="h2">Our goal</h2>
+        <p class="prose">
+            We want to develop a simple tool that helps people communicate
+            across language barriers using computer vision and machine learning.
+        </p>
+
+        <h2 class="h2">How it works</h2>
+
+        <div class="steps">
+            <div class="card step">
+                <span class="step-num">1</span>
+                <h3>Show a sign</h3>
+                <p>Allow the camera to capture your hands and body movements.</p>
+            </div>
+
+            <div class="card step">
+                <span class="step-num">2</span>
+                <h3>Extract landmarks</h3>
+                <p>MediaPipe extracts body and hand landmarks from camera frames.</p>
+            </div>
+
+            <div class="card step">
+                <span class="step-num">3</span>
+                <h3>Recognize the sign</h3>
+                <p>The trained Attention-GRU model predicts a supported sign class.</p>
+            </div>
+
+            <div class="card step">
+                <span class="step-num">4</span>
+                <h3>Read the result</h3>
+                <p>The predicted English word is displayed and can be spoken aloud.</p>
+            </div>
+        </div>
+
+        <h2 class="h2">Who it is for</h2>
+        <div class="steps">
+            <div class="card">
+                <h3>Deaf and hard-of-hearing people</h3>
+                <p>Explore a tool that can help communicate supported signs.</p>
+            </div>
+
+            <div class="card">
+                <h3>Families and friends</h3>
+                <p>Learn and understand more about Indian Sign Language.</p>
+            </div>
+
+            <div class="card">
+                <h3>Students and teachers</h3>
+                <p>Practise and explore sign recognition technology.</p>
+            </div>
+
+            <div class="card">
+                <h3>Developers and researchers</h3>
+                <p>Explore computer vision and sequence-based sign recognition.</p>
+            </div>
+        </div>
+
+        <h2 class="h2">Your privacy</h2>
+        <p class="prose">
+            Camera access starts only when you choose to start the camera.
+            Recognition frames are processed by the application backend.
+            Sign in to access account-related features.
+        </p>
+
+        <h2 class="h2">Good to know</h2>
+        <div class="note">
+            <p>
+                The current recognition model supports 28 isolated sign classes.
+                It does not yet provide continuous sentence-level sign language
+                translation. Predictions may be incorrect, so verify important
+                communication with the person signing.
+            </p>
+        </div>
+
+        <div class="btn-row cta">
+            <a class="btn btn-gold" href="#sign-to-text">Try Sign to Text</a>
+            <a class="btn btn-ink" href="#text-to-sign">Try Text to Sign</a>
+        </div>
+    </main>
+</section>
+
+<!-- SIGN TO TEXT -->
+<section data-view="sign-to-text" hidden>
+    <div class="band">
+        <div class="band-inner">
+            <h1>Sign to Text</h1>
+            <p class="lead">
+                Show a supported sign to your camera and see the predicted word.
+            </p>
+        </div>
+    </div>
+
+    <main class="grid2">
+
+        <!-- CAMERA PANEL -->
+        <div>
+            <div class="stage" id="stage">
+                <video id="webcam" autoplay muted playsinline></video>
+                <canvas id="outputCanvas"></canvas>
+                <div class="hint" id="stageHint">Camera is off</div>
+            </div>
+
+            <div class="tools">
+                <button class="btn btn-ink btn-sm" id="startButton" type="button">
+                    Start camera
+                </button>
+
+                <button class="btn btn-gold btn-sm" id="stopButton" type="button" disabled>
+                    Stop camera
+                </button>
+            </div>
+
+            <div class="card landmark-card">
+                <h3>Live landmark information</h3>
+
+                <div class="stats-grid">
+                    <div class="stat">
+                        <span>Pose</span>
+                        <strong id="poseCount">0</strong>
+                    </div>
+
+                    <div class="stat">
+                        <span>Face</span>
+                        <strong id="faceCount">0</strong>
+                    </div>
+
+                    <div class="stat">
+                        <span>Left hand</span>
+                        <strong id="leftHandCount">0</strong>
+                    </div>
+
+                    <div class="stat">
+                        <span>Right hand</span>
+                        <strong id="rightHandCount">0</strong>
+                    </div>
+
+                    <div class="stat">
+                        <span>FPS</span>
+                        <strong id="fps">0</strong>
+                    </div>
+                </div>
+
+                <p class="hint" id="landmarkData">
+                    Landmark information will appear when the camera starts.
+                </p>
+            </div>
+
+            <!-- SIGN RECORDING -->
+            <div class="card recording-card">
+                <h3>Sign recording</h3>
+                <p class="hint">
+                    Record a short sign sequence for recognition.
+                </p>
+
+                <div class="tools">
+                    <button class="btn btn-gold btn-sm" id="recordButton" type="button">
+                        Record sign
+                    </button>
+
+                    <button class="btn btn-ink btn-sm" id="finishButton" type="button" disabled>
+                        Finish recording
+                    </button>
+                </div>
+
+                <div class="recording-info">
+                    <span id="signLabel">No sign selected</span>
+                    <span id="recordingTime">0 sec</span>
+                    <span id="frameCount">0 frames</span>
+                </div>
+
+                <p class="status" id="recordingStatus" role="status"></p>
+                <p class="hint" id="recordingMessage"></p>
+            </div>
+        </div>
+
+        <!-- RECOGNITION PANEL -->
+        <div>
+            <div class="card recognition-card">
+                <h2 class="h2">Live Sign Recognition</h2>
+
+                <p class="status" id="predictionStatus" role="status">
+                    Waiting for signs...
+                </p>
+
+                <div class="prediction-result">
+                    <span class="result-label">Recognized sign</span>
+                    <h2 id="predictionText">--</h2>
+                    <p>
+                        Confidence:
+                        <strong id="predictionConfidence">--</strong>
+                    </p>
+                </div>
+
+                <button class="btn btn-gold" id="speakButton" type="button" disabled>
+                    🔊 Speak result
+                </button>
+
+                <p class="hint" id="recognitionMessage">
+                    Show a supported sign clearly to the camera.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>How to get better results</h3>
+                <ul class="tips-list">
+                    <li>Keep both hands visible whenever possible.</li>
+                    <li>Use good lighting.</li>
+                    <li>Keep your hands inside the camera frame.</li>
+                    <li>Perform one sign at a time.</li>
+                    <li>Hold the sign clearly for a moment.</li>
+                </ul>
+            </div>
+
+            <div class="note">
+                <p>
+                    This model recognizes 28 supported isolated signs.
+                    It is not a continuous sentence translator.
+                </p>
+            </div>
+        </div>
+    </main>
+</section>
+
+<!-- TEXT TO SIGN -->
+<section data-view="text-to-sign" hidden>
+    <div class="band">
+        <div class="band-inner">
+            <h1>Text to Sign</h1>
+            <p class="lead">Enter text to explore available sign demonstrations.</p>
+        </div>
+    </div>
+
+    <main class="grid2">
+        <div>
+            <div class="field">
+                <label for="txt">Your text</label>
+                <textarea id="txt" rows="4"
+                    placeholder="e.g. hello, thank you, water"></textarea>
+            </div>
+
+            <button class="btn btn-ink btn-sm" id="showSigns" type="button">
+                Show signs
+            </button>
+        </div>
+
+        <div>
+            <h2 class="h2">Signs</h2>
+            <div class="out" id="signOut">
+                <p class="hint">Your sign demonstrations will appear here.</p>
+            </div>
+        </div>
+    </main>
+</section>
+
+<!-- CONTACT -->
+<section data-view="contact" hidden>
+    <div class="band">
+        <div class="band-inner">
+            <h1>Contact</h1>
+            <p class="lead">Questions, feedback or want to help? Write to us.</p>
+        </div>
+    </div>
+
+    <main class="contact-main">
+        <form id="contactForm">
+            <div class="field">
+                <label for="cn">Name</label>
+                <input id="cn" required>
+            </div>
+
+            <div class="field">
+                <label for="ce">Email</label>
+                <input id="ce" type="email" required>
+            </div>
+
+            <div class="field">
+                <label for="cm">Message</label>
+                <textarea id="cm" rows="5" required></textarea>
+            </div>
+
+            <button class="btn btn-gold" type="submit">Send message</button>
+            <p class="thanks" id="thanks" hidden>
+                Thank you. Your message has been submitted.
+            </p>
+        </form>
+    </main>
+</section>
+
+<!-- SIGN-IN MODAL -->
+<div id="loginModal" class="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true"
+         aria-labelledby="loginTitle">
+
+        <div class="modal-logo">IS</div>
+
+        <h2 id="loginTitle">Sign in to continue</h2>
+
+        <p class="prose" id="loginMsg"></p>
+
+        <p class="prose">
+            Sign in to access your account and account-related features.
+        </p>
+
+        <a class="btn btn-ink"
+           href="http://127.0.0.1:8000/auth/login">
+            Sign in with Google
+        </a>
+
+        <a class="btn btn-gold" href="/login.html">
+            Email or password
+        </a>
+
+        <button class="btn btn-outline-dark" id="modalCancel" type="button">
+            Not now
+        </button>
+    </div>
+</div>
+
+<footer class="footer">
+    <p>IS-Setu · Indian Sign Language Communication</p>
+</footer>
+
+<script type="module" src="/js/camera.js"></script>
+<script type="module" src="/js/app.js"></script>
+
+</body>
+</html>

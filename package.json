@@ -1,0 +1,32 @@
+{
+  "name": "isl-live-translator",
+  "version": "1.0.0",
+  "description": "\"# ISL-Live-Translator\"",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "vite frontend --host 127.0.0.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pranshulab/ISL-Live-Translator.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/pranshulab/ISL-Live-Translator/issues"
+  },
+  "homepage": "https://github.com/pranshulab/ISL-Live-Translator#readme",
+  "dependencies": {
+    "@mediapipe/tasks-vision": "^1.3.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.2"
+  }
+}

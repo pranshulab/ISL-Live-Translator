@@ -1,0 +1,15 @@
+{
+    "samples": 585,
+    "train_samples": 468,
+    "test_samples": 117,
+    "classes": 28,
+    "features_per_sample": 1125,
+    "accuracy": 0.5641025641025641,
+    "macro_precision": 0.523781179138322,
+    "macro_recall": 0.5046768707482993,
+    "macro_f1": 0.4885387488328665,
+    "random_state": 42,
+    "test_size": 0.2,
+    "split_type": "stratified sample-level split",
+    "model": "RandomForestClassifier"
+}
